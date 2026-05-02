@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovative Technology Solutions | Zimbabwe's Leading IT Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08111e;
+  --ink2:#0f1c30;
+  --blue:#0057ff;
+  --blue-dk:#0041cc;
+  --cyan:#00d4ff;
+  --silver:#f0f4fa;
+  --mid:#4b5675;
+  --light:#e8edf8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;color:var(--ink);overflow-x:hidden;font-size:16px;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:900;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(8,17,30,.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,87,255,.15);}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#fff;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;}
+.logo-icon{width:34px;height:34px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.logo span{color:var(--cyan);}
+.nav-links{display:flex;list-style:none;gap:24px;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.68);font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-cta{background:var(--blue);color:#fff;padding:10px 20px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:13px;letter-spacing:.5px;transition:background .2s;}
+.nav-cta:hover{background:var(--blue-dk);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.ham span{display:block;width:22px;height:2px;background:#fff;transition:all .3s;}
+.mob-nav{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(8,17,30,.98);z-index:850;flex-direction:column;}
+.mob-nav.open{display:flex;}
+.mob-nav a{display:block;padding:14px 24px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.06);transition:color .2s;}
+.mob-nav a:hover{color:var(--cyan);}
+.mob-nav .mob-cta{background:var(--blue);color:#fff;text-align:center;margin:12px 24px 24px;padding:13px;border-bottom:none;font-weight:600;}
+
+/* HERO */
+#hero{min-height:100vh;padding-top:70px;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1800&q=85');background-size:cover;background-position:center;z-index:0;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,17,30,.93) 0%,rgba(8,17,30,.78) 50%,rgba(0,30,80,.7) 100%);z-index:1;}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,87,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,87,255,.04) 1px,transparent 1px);background-size:55px 55px;z-index:2;}
+.hero-wrap{max-width:1240px;margin:0 auto;width:100%;padding:80px 40px;display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center;position:relative;z-index:3;}
+.hero-tag{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:4px;color:var(--cyan);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--cyan);}
+h1{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;line-height:1.08;color:#fff;margin-bottom:20px;}
+h1 em{color:var(--cyan);font-style:italic;display:block;}
+.hero-p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.6);max-width:480px;margin-bottom:32px;font-weight:400;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;padding:14px 28px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:13px;letter-spacing:.5px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--blue-dk);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:#fff;padding:14px 28px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:13px;letter-spacing:.5px;border:1px solid rgba(255,255,255,.3);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);}
+.hero-quick{display:flex;flex-direction:column;}
+.hq{display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.05);border-left:3px solid var(--blue);padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:background .25s;}
+.hq:hover{background:rgba(0,87,255,.15);}
+.hq-ico{width:34px;height:34px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hq-ico svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.hq-lbl{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:13px;color:#fff;}
+.hq-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:1px;}
+.hero-stats{display:flex;gap:24px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.09);}
+.hstat .sn{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#fff;}
+.hstat .sn span{color:var(--cyan);}
+.hstat .sl{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.35);margin-top:2px;font-weight:500;}
+
+/* SECTIONS */
+.sp{padding:90px 0;}
+.ct{max-width:1240px;margin:0 auto;padding:0 40px;}
+.section-tag{font-family:'Source Sans 3',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:4px;color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--blue);}
+.section-tag.w{color:var(--cyan);}
+.section-tag.w::before{background:var(--cyan);}
+.st{font-family:'Playfair Display',serif;font-weight:700;font-size:34px;line-height:1.15;color:var(--ink);}
+.st.w{color:#fff;}
+.ul{width:48px;height:3px;background:var(--blue);margin:12px 0 18px;}
+.sb{font-size:15px;line-height:1.85;color:var(--mid);font-weight:400;}
+.sb.w{color:rgba(255,255,255,.6);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+
+/* ABOUT */
+#about{background:#fff;}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.ab-img-wrap{position:relative;}
+.ab-img{width:100%;height:440px;object-fit:cover;}
+.ab-badge{position:absolute;bottom:-18px;right:-18px;background:var(--blue);padding:22px 26px;font-family:'Playfair Display',serif;font-weight:700;color:#fff;}
+.ab-badge-n{font-size:34px;line-height:1;}
+.ab-badge-l{font-size:10px;text-transform:uppercase;letter-spacing:2px;opacity:.75;margin-top:4px;font-family:'Source Sans 3',sans-serif;font-weight:500;}
+.ab-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:22px;}
+.ab-stat{padding:14px;background:var(--silver);border-left:3px solid var(--blue);}
+.ab-stat-n{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);}
+.ab-stat-l{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mid);margin-top:2px;font-weight:500;}
+
+/* PRODUCTS */
+#products{background:var(--ink);}
+.products-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:46px;}
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px;}
+.cat-tab{padding:7px 14px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s;}
+.cat-tab:hover,.cat-tab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.product-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.product-card:hover{background:rgba(0,87,255,.12);border-color:rgba(0,87,255,.35);transform:translateY(-3px);}
+.prod-img{width:100%;height:185px;object-fit:cover;display:block;}
+.prod-badge{position:absolute;top:10px;left:0;color:#fff;padding:4px 9px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:9px;text-transform:uppercase;letter-spacing:1px;}
+.prod-badge.sale{background:#e11d48;}
+.prod-badge.new{background:#059669;}
+.prod-body{padding:14px;}
+.prod-cat{font-size:9px;text-transform:uppercase;letter-spacing:2.5px;color:var(--cyan);font-family:'Source Sans 3',sans-serif;font-weight:600;margin-bottom:4px;}
+.prod-name{font-family:'Playfair Display',serif;font-weight:600;font-size:13px;color:#fff;line-height:1.35;margin-bottom:7px;}
+.prod-price{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:#fff;}
+.prod-price span{font-size:11px;color:rgba(255,255,255,.28);text-decoration:line-through;margin-left:5px;font-family:'Source Sans 3',sans-serif;font-weight:400;}
+.prod-rating{display:flex;align-items:center;gap:4px;margin-top:5px;}
+.stars{color:#f59e0b;font-size:10px;letter-spacing:1px;}
+.prod-rating small{font-size:10px;color:rgba(255,255,255,.3);}
+.prod-footer{padding:9px 14px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;}
+.prod-btn{background:var(--blue);color:#fff;padding:7px 12px;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.5px;border:none;cursor:pointer;transition:background .2s;}
+.prod-btn:hover{background:var(--blue-dk);}
+.prod-wish{width:28px;height:28px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;}
+.prod-wish:hover{background:rgba(225,29,72,.2);}
+
+/* SERVICES */
+#services{background:var(--silver);}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:42px;}
+.serv-card{padding:30px 26px;border-left:3px solid var(--blue);background:#fff;border-bottom:1px solid var(--light);border-right:1px solid var(--light);cursor:pointer;transition:all .25s;}
+.serv-card:hover{background:var(--blue);transform:translateY(-2px);}
+.serv-card:hover .serv-ico{background:#fff;}
+.serv-card:hover .serv-ico svg{stroke:var(--blue);}
+.serv-card:hover .serv-title,.serv-card:hover .serv-desc{color:#fff;}
+.serv-card:hover .serv-desc{color:rgba(255,255,255,.76);}
+.serv-ico{width:46px;height:46px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:all .25s;}
+.serv-ico svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s;}
+.serv-title{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px;transition:color .25s;}
+.serv-desc{font-size:13px;color:var(--mid);line-height:1.75;transition:color .25s;}
+
+/* WHY */
+#why{background:var(--ink2);position:relative;overflow:hidden;}
+.why-bg{position:absolute;right:-180px;top:50%;transform:translateY(-50%);width:560px;height:560px;background:radial-gradient(circle,rgba(0,87,255,.1) 0%,transparent 70%);pointer-events:none;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:66px;align-items:center;position:relative;z-index:1;}
+.why-img{width:100%;height:460px;object-fit:cover;}
+.why-list{margin-top:24px;display:flex;flex-direction:column;}
+.why-item{display:flex;align-items:flex-start;gap:13px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.why-ico{width:38px;height:38px;background:rgba(0,87,255,.16);border:1px solid rgba(0,87,255,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.why-ico svg{width:17px;height:17px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.why-title{font-family:'Playfair Display',serif;font-weight:600;font-size:14px;color:#fff;margin-bottom:3px;}
+.why-desc{font-size:13px;color:rgba(255,255,255,.44);line-height:1.65;}
+
+/* BRANDS */
+#brands{background:var(--silver);padding:50px 0;}
+.brands-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:24px;}
+.brand-badge{padding:12px 22px;background:#fff;border:1px solid var(--light);font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:13px;color:var(--mid);letter-spacing:.5px;transition:all .2s;}
+.brand-badge:hover{color:var(--blue);border-color:var(--blue);}
+
+/* NEW: TESTIMONIALS */
+#testimonials{background:#fff;padding:90px 0;}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.test-card{background:var(--silver);padding:30px 28px;border-top:3px solid var(--blue);transition:all .25s;}
+.test-card:hover{background:var(--ink);border-color:var(--cyan);}
+.test-card:hover .test-text,.test-card:hover .test-name{color:#fff;}
+.test-card:hover .test-role{color:rgba(255,255,255,.45);}
+.test-stars{color:#f59e0b;font-size:13px;letter-spacing:2px;margin-bottom:14px;}
+.test-text{font-size:14px;line-height:1.8;color:var(--mid);font-style:italic;margin-bottom:18px;transition:color .25s;}
+.test-name{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:var(--ink);margin-bottom:2px;transition:color .25s;}
+.test-role{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mid);font-weight:500;transition:color .25s;}
+
+/* NEW: PROCESS / HOW IT WORKS */
+#process{background:var(--ink);padding:90px 0;}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative;}
+.process-grid::before{content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:1px;background:rgba(0,87,255,.3);z-index:0;}
+.process-step{padding:0 20px 30px;text-align:center;position:relative;z-index:1;}
+.ps-num{width:72px;height:72px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;border:3px solid var(--ink);outline:2px solid var(--blue);}
+.ps-title{font-family:'Playfair Display',serif;font-weight:700;font-size:15px;color:#fff;margin-bottom:8px;}
+.ps-desc{font-size:13px;color:rgba(255,255,255,.44);line-height:1.7;}
+
+/* NEW: BLOG / NEWS */
+#news{background:var(--silver);padding:90px 0;}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.news-card{background:#fff;overflow:hidden;cursor:pointer;transition:all .25s;border-bottom:3px solid transparent;}
+.news-card:hover{border-bottom-color:var(--blue);transform:translateY(-3px);}
+.news-img{width:100%;height:165px;object-fit:cover;display:block;transition:transform .4s;}
+.news-card:hover .news-img{transform:scale(1.04);}
+.news-img-wrap{overflow:hidden;}
+.news-body{padding:22px 22px 24px;}
+.news-tag{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--blue);font-weight:600;margin-bottom:8px;}
+.news-title{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:var(--ink);line-height:1.35;margin-bottom:10px;}
+.news-excerpt{font-size:13px;line-height:1.75;color:var(--mid);margin-bottom:14px;}
+.news-meta{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mid);font-weight:500;}
+
+/* NEW: FAQ */
+#faq{background:#fff;padding:90px 0;}
+.faq-wrap{max-width:760px;margin:44px auto 0;}
+.faq-item{border-bottom:1px solid var(--light);}
+.faq-q{padding:18px 0;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--ink);}
+.faq-q:hover{color:var(--blue);}
+.faq-ico{width:28px;height:28px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s;}
+.faq-ico.open{transform:rotate(45deg);}
+.faq-ico svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;}
+.faq-a{font-size:14px;line-height:1.8;color:var(--mid);padding-bottom:16px;display:none;}
+.faq-a.open{display:block;}
+
+/* NEW: DELIVERY / COVERAGE MAP SECTION */
+#coverage{background:var(--ink2);padding:90px 0;}
+.cov-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.cov-img{width:100%;height:380px;object-fit:cover;}
+.city-list{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:22px;}
+.city-item{padding:14px 16px;background:rgba(255,255,255,.04);border-left:3px solid var(--blue);display:flex;align-items:center;gap:10px;}
+.city-item svg{width:14px;height:14px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.city-name{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:13px;color:#fff;}
+.city-note{font-size:11px;color:rgba(255,255,255,.32);margin-top:1px;}
+
+/* CONTACT */
+#contact{background:var(--ink);}
+.contact-grid{display:grid;grid-template-columns:340px 1fr;gap:0;margin-top:44px;}
+.contact-l{background:var(--blue);padding:44px 36px;}
+.contact-r{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);padding:44px 44px;}
+.ci{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.13);}
+.ci:last-child{border:none;}
+.ci-i{width:36px;height:36px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ci-lbl{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.6);}
+.ci-val{font-size:13.5px;color:#fff;margin-top:2px;line-height:1.5;font-weight:400;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fr.s{grid-template-columns:1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.fg label{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.4);}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.05);border:none;border-bottom:1px solid rgba(255,255,255,.13);padding:10px 12px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:#fff;outline:none;transition:border-color .2s;width:100%;}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;-webkit-appearance:none;}
+.fg select option{background:#0f1c30;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--cyan);}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.18);}
+.submit-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+.btn-sub{width:100%;color:#fff;padding:14px;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn-sub.wa{background:#25D366;}.btn-sub.wa:hover{background:#1da851;}
+.btn-sub.em{background:var(--blue);}.btn-sub.em:hover{background:var(--blue-dk);}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(4,8,16,.95);z-index:1000;overflow-y:auto;padding:36px 16px;}
+.mo.open{display:block;}
+.mb{background:var(--ink2);max-width:940px;margin:0 auto;position:relative;animation:msl .28s ease;border:1px solid rgba(0,87,255,.18);}
+@keyframes msl{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mc{position:absolute;top:10px;right:10px;width:36px;height:36px;background:rgba(255,255,255,.07);color:#fff;border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:background .2s;}
+.mc:hover{background:rgba(255,255,255,.14);}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;}
+.modal-main-img{width:100%;height:390px;object-fit:cover;display:block;}
+.modal-body{padding:32px 28px;display:flex;flex-direction:column;}
+.modal-cat{font-size:9px;text-transform:uppercase;letter-spacing:3px;color:var(--cyan);font-family:'Source Sans 3',sans-serif;font-weight:600;margin-bottom:6px;}
+.modal-title{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:#fff;line-height:1.25;margin-bottom:5px;}
+.modal-rating{display:flex;align-items:center;gap:7px;margin-bottom:12px;}
+.modal-price{font-family:'Playfair Display',serif;font-weight:700;font-size:26px;color:#fff;margin-bottom:3px;}
+.modal-price span{font-size:14px;color:rgba(255,255,255,.28);text-decoration:line-through;margin-left:6px;font-family:'Source Sans 3',sans-serif;font-weight:400;}
+.modal-desc{font-size:13px;color:rgba(255,255,255,.52);line-height:1.78;margin-bottom:16px;}
+.modal-specs-title{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.32);margin-bottom:8px;}
+.spec-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;}
+.spec-key{color:rgba(255,255,255,.38);}.spec-val{color:#fff;font-weight:500;}
+.modal-related{padding:22px 28px;border-top:1px solid rgba(255,255,255,.07);}
+.related-title{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.related-card{background:rgba(255,255,255,.04);cursor:pointer;transition:all .2s;border:1px solid rgba(255,255,255,.06);}
+.related-card:hover{background:rgba(0,87,255,.14);border-color:rgba(0,87,255,.3);}
+.related-img{width:100%;height:72px;object-fit:cover;}
+.related-body{padding:7px 9px;}
+.related-name{font-family:'Playfair Display',serif;font-weight:600;font-size:10px;color:#fff;margin-bottom:2px;line-height:1.3;}
+.related-price{font-size:11px;color:var(--cyan);font-weight:600;}
+.modal-ctas{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:16px;}
+.btn-cart{background:var(--blue);color:#fff;padding:12px;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.7px;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-cart:hover{background:var(--blue-dk);}
+.btn-wa-modal{background:#25D366;color:#fff;padding:12px;border:none;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.7px;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-wa-modal:hover{background:#1da851;}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid rgba(0,87,255,.12);padding:56px 0 20px;}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.ft-brand-p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.32);margin-top:12px;max-width:220px;font-weight:400;}
+.ft-col-t{font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#fff;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(0,87,255,.2);}
+.ft-ul{list-style:none;}
+.ft-ul li{margin-bottom:8px;}
+.ft-ul a{color:rgba(255,255,255,.35);font-size:13px;transition:color .2s;font-weight:400;}
+.ft-ul a:hover{color:var(--cyan);}
+.ft-social{display:flex;gap:6px;margin-top:14px;}
+.ft-soc{width:32px;height:32px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:background .2s;border:1px solid rgba(255,255,255,.07);}
+.ft-soc:hover{background:var(--blue);}
+.ft-soc svg{width:14px;height:14px;fill:#fff;}
+.ft-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ft-bot-t{font-size:12px;color:rgba(255,255,255,.2);font-weight:400;}
+.ft-bot-b{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:#fff;}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .products-grid{grid-template-columns:repeat(3,1fr);}
+  .serv-grid{grid-template-columns:1fr 1fr;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:28px;}
+  .process-grid{grid-template-columns:1fr 1fr;}
+  .process-grid::before{display:none;}
+  .news-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:900px){
+  nav{padding:0 16px;}
+  .nav-links,.nav-cta{display:none!important;}
+  .ham{display:flex;}
+  .hero-wrap{grid-template-columns:1fr;padding:36px 16px 48px;}
+  .hero-quick{display:none;}
+  h1{font-size:34px;}
+  .ab-grid,.why-grid,.contact-grid,.modal-grid,.cov-grid{grid-template-columns:1fr;}
+  .ab-img{height:260px;}
+  .ab-badge{right:0;bottom:-14px;}
+  .products-grid{grid-template-columns:1fr 1fr;}
+  .products-intro{grid-template-columns:1fr;}
+  .contact-l,.contact-r{padding:30px 22px;}
+  .modal-main-img{height:240px;}
+  .related-grid{grid-template-columns:1fr 1fr;}
+  .ct{padding:0 16px;}
+  .sp{padding:56px 0;}
+  .fr{grid-template-columns:1fr;}
+  .test-grid{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:1fr 1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .cov-img{height:240px;}
+}
+@media(max-width:580px){
+  h1{font-size:26px;}
+  .products-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:14px;}
+  .hstat .sn{font-size:20px;}
+  .submit-btns,.modal-ctas{grid-template-columns:1fr;}
+  .ft-top{grid-template-columns:1fr;}
+  .sp{padding:42px 0;}
+  .ct{padding:0 14px;}
+  .modal-body{padding:18px 16px;}
+  .modal-related{padding:16px;}
+  .process-grid{grid-template-columns:1fr;}
+  .ab-stats{grid-template-columns:1fr 1fr;}
+  .city-list{grid-template-columns:1fr;}
+  .test-grid{grid-template-columns:1fr;}
+  nav{padding:0 14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+    </div>
+    Innovative<span>Tech</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <div class="ham" id="ham" onclick="tN()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-nav" id="mn">
+  <a href="#hero" onclick="cN()">Home</a>
+  <a href="#about" onclick="cN()">About</a>
+  <a href="#products" onclick="cN()">Products</a>
+  <a href="#services" onclick="cN()">Services</a>
+  <a href="#testimonials" onclick="cN()">Reviews</a>
+  <a href="#why" onclick="cN()">Why Us</a>
+  <a href="#faq" onclick="cN()">FAQ</a>
+  <a href="#contact" onclick="cN()">Contact</a>
+  <a href="#contact" class="mob-cta" onclick="cN()">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-wrap">
+    <div class="rv">
+      <div class="hero-tag">Zimbabwe's Premier IT Company</div>
+      <h1>Connecting You to the <em>Digital Future.</em></h1>
+      <p class="hero-p">From high-performance laptops and networking infrastructure to CCTV systems, printers, and managed IT services — we power Zimbabwe's businesses with world-class technology.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Shop Now
+        </a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="sn">2<span>K+</span></div><div class="sl">Clients Served</div></div>
+        <div class="hstat"><div class="sn">500<span>+</span></div><div class="sl">Products</div></div>
+        <div class="hstat"><div class="sn">3<span>yr</span></div><div class="sl">In Business</div></div>
+      </div>
+    </div>
+    <div class="hero-quick rv">
+      <a href="#products" class="hq"><div class="hq-ico"><svg viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div><div class="hq-lbl">Laptops &amp; Desktops</div><div class="hq-sub">Dell, HP, Lenovo, Apple</div></div></a>
+      <a href="#products" class="hq"><div class="hq-ico"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg></div><div><div class="hq-lbl">Networking Solutions</div><div class="hq-sub">Routers, switches, WiFi</div></div></a>
+      <a href="#products" class="hq"><div class="hq-ico"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div><div><div class="hq-lbl">CCTV &amp; Security</div><div class="hq-sub">Cameras, DVR, NVR</div></div></a>
+      <a href="#contact" class="hq"><div class="hq-ico"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div><div class="hq-lbl">IT Support</div><div class="hq-sub">+263 71 497 9099</div></div></a>
+      <a href="#services" class="hq"><div class="hq-ico"><svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></div><div><div class="hq-lbl">Managed IT Services</div><div class="hq-sub">Monthly support packages</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sp">
+  <div class="ct"><div class="ab-grid rv">
+    <div class="ab-img-wrap">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Innovative Technology Solutions office" class="ab-img" loading="lazy">
+      <div class="ab-badge"><div class="ab-badge-n">3+</div><div class="ab-badge-l">Years Serving<br>Zimbabwe</div></div>
+    </div>
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <div class="st">Innovative Technology Solutions</div>
+      <div class="ul"></div>
+      <p class="sb">We are Zimbabwe's trusted technology partner, connecting businesses and individuals with world-class IT products and services since 2023. From our base in Harare, we supply premium laptops, desktops, networking equipment, CCTV systems, printers, and consumables — backed by expert technical support.</p>
+      <p class="sb" style="margin-top:12px;">Whether you're a growing SME needing a complete office setup, a school requiring computer labs, or an individual looking for a powerful laptop — we have the right solution at the right price. We stock only genuine, warranty-backed products from globally recognised brands.</p>
+      <div class="ab-stats">
+        <div class="ab-stat"><div class="ab-stat-n">500+</div><div class="ab-stat-l">Products in Stock</div></div>
+        <div class="ab-stat"><div class="ab-stat-n">2K+</div><div class="ab-stat-l">Happy Customers</div></div>
+        <div class="ab-stat"><div class="ab-stat-n">100%</div><div class="ab-stat-l">Genuine Products</div></div>
+        <div class="ab-stat"><div class="ab-stat-n">24/7</div><div class="ab-stat-l">IT Support</div></div>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:24px;display:inline-flex;">Get in Touch</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="sp">
+  <div class="ct">
+    <div class="products-intro">
+      <div class="rv">
+        <div class="section-tag w">Our Store</div>
+        <div class="st w">Premium Tech Products</div>
+        <div class="ul"></div>
+        <p class="sb w">Genuine, warranty-backed technology at competitive prices. Click any product to explore full specs and related items.</p>
+        <div class="cat-tabs">
+          <button class="cat-tab active" onclick="filterProds('all',this)">All</button>
+          <button class="cat-tab" onclick="filterProds('laptops',this)">Laptops</button>
+          <button class="cat-tab" onclick="filterProds('desktops',this)">Desktops</button>
+          <button class="cat-tab" onclick="filterProds('networking',this)">Networking</button>
+          <button class="cat-tab" onclick="filterProds('cctv',this)">CCTV</button>
+          <button class="cat-tab" onclick="filterProds('printers',this)">Printers</button>
+          <button class="cat-tab" onclick="filterProds('accessories',this)">Accessories</button>
+        </div>
+      </div>
+      <div class="rv"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80" alt="Tech showcase" style="width:100%;height:260px;object-fit:cover;" loading="lazy"></div>
+    </div>
+    <div class="products-grid rv" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sp">
+  <div class="ct">
+    <div class="rv" style="max-width:560px;">
+      <div class="section-tag">What We Do</div>
+      <div class="st">End-to-End IT Services</div>
+      <div class="ul"></div>
+      <p class="sb">Beyond selling products, we provide comprehensive IT services to keep your business running smoothly across Zimbabwe.</p>
+    </div>
+    <div class="serv-grid rv">
+      <div class="serv-card"><div class="serv-ico"><svg viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div class="serv-title">IT Hardware Supply</div><p class="serv-desc">Complete range of genuine laptops, desktops, servers, and workstations from top global brands — all with full warranty coverage.</p></div>
+      <div class="serv-card"><div class="serv-ico"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg></div><div class="serv-title">Network Infrastructure</div><p class="serv-desc">Design, supply, and installation of complete networking solutions — routers, switches, access points, and structured cabling for offices.</p></div>
+      <div class="serv-card"><div class="serv-ico"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div><div class="serv-title">CCTV &amp; Security</div><p class="serv-desc">Professional installation of IP cameras, DVR/NVR systems, access control, and remote monitoring to keep your premises safe 24/7.</p></div>
+      <div class="serv-card"><div class="serv-ico"><svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="serv-title">Managed IT Support</div><p class="serv-desc">Monthly IT support packages — remote and on-site support, system maintenance, software updates, and priority response from our tech team.</p></div>
+      <div class="serv-card"><div class="serv-ico"><svg viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg></div><div class="serv-title">Cloud &amp; Software</div><p class="serv-desc">Microsoft 365, antivirus, accounting software, cloud backup — helping your business operate efficiently with the right software stack.</p></div>
+      <div class="serv-card"><div class="serv-ico"><svg viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div><div class="serv-title">Corporate IT Setup</div><p class="serv-desc">Complete office technology fitouts — workstations, networking, printers, CCTV, and software for businesses getting started in Zimbabwe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW: TESTIMONIALS -->
+<section id="testimonials" class="sp" style="background:#fff;">
+  <div class="ct">
+    <div class="rv" style="max-width:560px;">
+      <div class="section-tag">Client Reviews</div>
+      <div class="st">What Our Customers Say</div>
+      <div class="ul"></div>
+      <p class="sb">Trusted by over 2,000 clients across Zimbabwe — from individual buyers to large corporates.</p>
+    </div>
+    <div class="test-grid rv" style="margin-top:42px;">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"ITS supplied and installed our entire office network in Harare. The team was professional, fast, and the pricing was very competitive. We've been with them for two years now."</p>
+        <div class="test-name">Tendai Moyo</div>
+        <div class="test-role">Director, Moyo &amp; Associates Legal</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Bought four Dell laptops for our accounting team. Arrived same day, all genuine with warranty cards. The after-sales support has been excellent — they respond on WhatsApp very quickly."</p>
+        <div class="test-name">Rudo Chikwanda</div>
+        <div class="test-role">Finance Manager, Agrilink Zimbabwe</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"They set up our school's computer lab — 30 workstations, networking, and CCTV. Everything works perfectly. Best IT company in Zimbabwe for corporate and institutional setups."</p>
+        <div class="test-name">Mr. B. Ncube</div>
+        <div class="test-role">IT Coordinator, Hillside Academy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW: HOW IT WORKS -->
+<section id="process" class="sp" style="background:var(--ink);">
+  <div class="ct">
+    <div class="rv" style="text-align:center;max-width:520px;margin:0 auto;">
+      <div class="section-tag w" style="justify-content:center;">Simple Process</div>
+      <div class="st w" style="text-align:center;">How to Order from Us</div>
+      <div class="ul" style="margin:12px auto 0;"></div>
+    </div>
+    <div class="process-grid rv">
+      <div class="process-step">
+        <div class="ps-num">01</div>
+        <div class="ps-title">Browse &amp; Select</div>
+        <p class="ps-desc">Browse our product catalogue online or call us to discuss your requirements. We'll advise on the best options for your budget and needs.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">02</div>
+        <div class="ps-title">Get a Quote</div>
+        <p class="ps-desc">Submit your enquiry via WhatsApp or the contact form. We'll send a detailed, competitive quote within hours — no hidden fees.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">03</div>
+        <div class="ps-title">Confirm &amp; Pay</div>
+        <p class="ps-desc">Confirm your order and make payment via EcoCash, bank transfer, or USD cash. We issue a full receipt and warranty documentation.</p>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">04</div>
+        <div class="ps-title">Delivery &amp; Setup</div>
+        <p class="ps-desc">Receive same-day delivery in Harare or nationwide shipping. Our technicians can install and configure everything on-site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="sp">
+  <div class="why-bg"></div>
+  <div class="ct"><div class="why-grid rv">
+    <div><img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&q=80" alt="IT professionals Zimbabwe" class="why-img" loading="lazy"></div>
+    <div>
+      <div class="section-tag w">Why Choose Us</div>
+      <div class="st w">The ITS Advantage</div>
+      <div class="ul"></div>
+      <p class="sb w">We're more than a tech shop — we're your long-term technology partner committed to delivering value, reliability, and expert support every step of the way.</p>
+      <div class="why-list">
+        <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><div><div class="why-title">100% Genuine Products</div><div class="why-desc">Every product comes with manufacturer warranty. We never stock grey-market or counterfeit goods.</div></div></div>
+        <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="why-title">Fast Delivery in Harare</div><div class="why-desc">Same-day delivery across Harare. Nationwide shipping to Bulawayo, Mutare, and beyond.</div></div></div>
+        <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div><div class="why-title">Certified Tech Team</div><div class="why-desc">Our technicians provide post-purchase support, installation, and training for all products sold.</div></div></div>
+        <div class="why-item"><div class="why-ico"><svg viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="why-title">Competitive Pricing</div><div class="why-desc">Best prices in Zimbabwe with flexible payment options. Corporate and bulk purchase discounts available.</div></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- NEW: DELIVERY COVERAGE -->
+<section id="coverage" class="sp" style="background:var(--ink2);">
+  <div class="ct">
+    <div class="cov-grid rv">
+      <div>
+        <div class="section-tag w">Nationwide Reach</div>
+        <div class="st w">We Deliver Across Zimbabwe</div>
+        <div class="ul"></div>
+        <p class="sb w">Based in Harare, we offer same-day delivery within the city and reliable courier service to all major towns. Corporate bulk orders can arrange scheduled deliveries.</p>
+        <div class="city-list">
+          <div class="city-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><div class="city-name">Harare</div><div class="city-note">Same-day delivery</div></div></div>
+          <div class="city-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><div class="city-name">Bulawayo</div><div class="city-note">1–2 business days</div></div></div>
+          <div class="city-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><div class="city-name">Mutare</div><div class="city-note">1–2 business days</div></div></div>
+          <div class="city-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><div class="city-name">Gweru</div><div class="city-note">1–2 business days</div></div></div>
+          <div class="city-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><div class="city-name">Masvingo</div><div class="city-note">2–3 business days</div></div></div>
+          <div class="city-item"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><div class="city-name">All Other Towns</div><div class="city-note">Contact for schedule</div></div></div>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80" alt="Delivery service" class="cov-img" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" style="background:var(--silver);padding:50px 0;">
+  <div class="ct">
+    <div class="rv" style="text-align:center;">
+      <div class="section-tag" style="justify-content:center;">Trusted Brands</div>
+      <div class="st" style="font-size:22px;text-align:center;">Authorised Stockist of Global Brands</div>
+    </div>
+    <div class="brands-wrap rv">
+      <div class="brand-badge">Dell</div><div class="brand-badge">HP</div><div class="brand-badge">Lenovo</div><div class="brand-badge">Apple</div><div class="brand-badge">Samsung</div><div class="brand-badge">Epson</div><div class="brand-badge">Canon</div><div class="brand-badge">Hikvision</div><div class="brand-badge">Cisco</div><div class="brand-badge">Ubiquiti</div><div class="brand-badge">TP-Link</div><div class="brand-badge">Microsoft</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW: TECH NEWS / TIPS -->
+<section id="news" class="sp">
+  <div class="ct">
+    <div class="rv" style="max-width:560px;">
+      <div class="section-tag">Tech Insights</div>
+      <div class="st">Tips &amp; News for Zimbabwe Businesses</div>
+      <div class="ul"></div>
+      <p class="sb">Practical technology advice to help your business make smarter IT decisions.</p>
+    </div>
+    <div class="news-grid rv">
+      <div class="news-card">
+        <div class="news-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80" alt="Network setup" class="news-img" loading="lazy">
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Networking</div>
+          <div class="news-title">Why Every Zimbabwe Office Needs a Managed Switch in 2025</div>
+          <p class="news-excerpt">Unmanaged switches are holding your business back. Here's why upgrading to a managed switch dramatically improves network reliability and security.</p>
+          <div class="news-meta">April 2025 &nbsp;·&nbsp; 4 min read</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img-wrap">
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt="Laptop buying guide" class="news-img" loading="lazy">
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Buying Guide</div>
+          <div class="news-title">Dell vs HP vs Lenovo: Which Business Laptop Brand is Best for Zimbabwe?</div>
+          <p class="news-excerpt">We break down the pros and cons of the three most popular business laptop brands to help you make the right purchase decision for your team.</p>
+          <div class="news-meta">March 2025 &nbsp;·&nbsp; 6 min read</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img-wrap">
+          <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80" alt="CCTV tips" class="news-img" loading="lazy">
+        </div>
+        <div class="news-body">
+          <div class="news-tag">Security</div>
+          <div class="news-title">5 Signs Your Business Needs a CCTV Upgrade Right Now</div>
+          <p class="news-excerpt">Outdated cameras, poor night vision, and no remote access are costing businesses. See how modern IP CCTV can transform your security posture.</p>
+          <div class="news-meta">February 2025 &nbsp;·&nbsp; 5 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW: FAQ -->
+<section id="faq" class="sp" style="background:#fff;">
+  <div class="ct">
+    <div class="rv" style="text-align:center;max-width:520px;margin:0 auto;">
+      <div class="section-tag" style="justify-content:center;">FAQ</div>
+      <div class="st" style="text-align:center;">Frequently Asked Questions</div>
+      <div class="ul" style="margin:12px auto 0;"></div>
+    </div>
+    <div class="faq-wrap rv">
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Do you stock genuine, warranty-backed products?<div class="faq-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Yes — absolutely. Every product we sell comes with the manufacturer's official warranty. We stock only authorised, grey-market-free goods from Dell, HP, Lenovo, Apple, Epson, Hikvision, and all other brands we carry. Warranty cards and receipts are issued with every purchase.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">How quickly can you deliver in Harare?<div class="faq-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">For orders placed and confirmed before 2pm, we typically deliver within Harare on the same business day. For orders confirmed after 2pm, delivery is the following morning. Nationwide delivery to Bulawayo, Mutare, Gweru, and other cities takes 1–3 business days via courier.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">What payment methods do you accept?<div class="faq-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">We accept USD cash, EcoCash, bank transfers (ZIPIT and RTGS), and USD card payments. For corporate clients, we can issue invoices with 14-day payment terms upon credit approval. We do not accept swipe ZiG for most items due to pricing fluctuations.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Can you set up a full office IT system for my business?<div class="faq-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Yes — this is one of our most popular services. We provide end-to-end corporate IT setups including workstations, networking infrastructure, servers, printers, CCTV, and software licensing. We project-manage the entire fitout and provide ongoing managed support packages thereafter.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Do you offer after-sales technical support?<div class="faq-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Yes. All hardware purchases include 90 days of free technical support. Beyond that, we offer monthly managed IT support packages that include remote support, on-site visits, system health checks, and priority response. Contact us for a package quote tailored to your business size.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="tFaq(this)">Can you help schools and government departments?<div class="faq-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div>
+        <div class="faq-a">Absolutely. We have extensive experience supplying computer labs for schools, colleges, and universities across Zimbabwe, as well as tendering for government and parastatal IT procurement. We can issue formal quotations, tax invoices, and delivery notes for institutional procurement processes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sp">
+  <div class="ct">
+    <div class="rv">
+      <div class="section-tag w">Get In Touch</div>
+      <div class="st w">Request a Quote or Order</div>
+      <div class="ul"></div>
+      <p class="sb w" style="max-width:480px;">Tell us what you need and our team will respond within hours with a competitive quote.</p>
+    </div>
+    <div class="contact-grid rv">
+      <div class="contact-l">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#fff;margin-bottom:5px;">Contact Details</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:22px;font-weight:400;">WhatsApp us for the fastest response.</div>
+        <div class="ci"><div class="ci-i"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div><div><div class="ci-lbl">Phone / WhatsApp</div><div class="ci-val">+263 71 497 9099</div></div></div>
+        <div class="ci"><div class="ci-i"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div><div class="ci-lbl">Location</div><div class="ci-val">Harare, Zimbabwe</div></div></div>
+        <div class="ci"><div class="ci-i"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><div><div class="ci-lbl">Business Hours</div><div class="ci-val">Mon–Fri: 08:00–17:00 · Sat: 08:00–13:00</div></div></div>
+        <div class="ci"><div class="ci-i"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div><div class="ci-lbl">Social</div><div class="ci-val">@InnovativeTechZW</div></div></div>
+      </div>
+      <div class="contact-r">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:#fff;margin-bottom:4px;">Send an Enquiry</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.3);margin-bottom:18px;font-weight:400;">We'll get back to you with a competitive quote.</div>
+        <div class="fr"><div class="fg"><label>First Name</label><input type="text" id="c1" placeholder="e.g. Tendai"></div><div class="fg"><label>Last Name</label><input type="text" id="c2" placeholder="e.g. Moyo"></div></div>
+        <div class="fr"><div class="fg"><label>Phone</label><input type="tel" id="c3" placeholder="+263 77 000 0000"></div><div class="fg"><label>Email</label><input type="email" id="c4" placeholder="your@email.com"></div></div>
+        <div class="fr"><div class="fg"><label>Product / Service Interest</label><select id="c5"><option value="">Select category</option><option>Laptops</option><option>Desktop Computers</option><option>Networking Equipment</option><option>CCTV Systems</option><option>Printers &amp; Consumables</option><option>Software &amp; Licenses</option><option>Managed IT Support</option><option>Full Office IT Setup</option><option>Other</option></select></div><div class="fg"><label>Budget Range (USD)</label><select id="c6"><option value="">Select range</option><option>Under $200</option><option>$200–$500</option><option>$500–$1,000</option><option>$1,000–$5,000</option><option>$5,000+</option><option>Prefer to discuss</option></select></div></div>
+        <div class="fr s"><div class="fg"><label>Message / Specifications</label><textarea id="c7" rows="4" placeholder="Describe what you need — brand preferences, quantity, specs..."></textarea></div></div>
+        <div class="submit-btns">
+          <button class="btn-sub wa" onclick="sendEnquiry('wa')">
+            <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:#fff;flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Us
+          </button>
+          <button class="btn-sub em" onclick="sendEnquiry('email')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Send Email
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ct">
+    <div class="ft-top">
+      <div>
+        <div class="logo" style="margin-bottom:10px;">
+          <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+          Innovative<span style="color:var(--cyan);">Tech</span>
+        </div>
+        <p class="ft-brand-p">Connecting Zimbabwe to the digital future. Premium tech products and expert IT services from Harare.</p>
+        <div class="ft-social">
+          <a href="https://wa.me/263714979099" target="_blank" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+          <a href="#" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        </div>
+      </div>
+      <div><div class="ft-col-t">Quick Links</div><ul class="ft-ul"><li><a href="#hero">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#products">Products</a></li><li><a href="#services">Services</a></li><li><a href="#why">Why Choose Us</a></li><li><a href="#contact">Get a Quote</a></li></ul></div>
+      <div><div class="ft-col-t">Products</div><ul class="ft-ul"><li><a href="#products">Laptops</a></li><li><a href="#products">Desktop Computers</a></li><li><a href="#products">Networking Equipment</a></li><li><a href="#products">CCTV Systems</a></li><li><a href="#products">Printers</a></li><li><a href="#products">Accessories</a></li></ul></div>
+      <div><div class="ft-col-t">Contact</div><ul class="ft-ul"><li><a href="https://wa.me/263714979099" target="_blank">+263 71 497 9099</a></li><li><a href="#">Harare, Zimbabwe</a></li><li><a href="#">Mon–Fri: 08:00–17:00</a></li><li><a href="#">Sat: 08:00–13:00</a></li><li><a href="#">@InnovativeTechZW</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-bot-t">© 2026 Innovative Technology Solutions. All rights reserved. Harare, Zimbabwe.</div>
+      <div class="ft-bot-b">ITS Zimbabwe</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="mo" id="mo" onclick="cMO(event)">
+  <div class="mb" id="mb">
+    <button class="mc" onclick="cM()">&#x2715;</button>
+    <div class="modal-grid" id="modalContent"></div>
+    <div class="modal-related" id="modalRelated"></div>
+  </div>
+</div>
+
+<script>
+var WA_SVG='<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#fff;flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+
+var PRODS=[
+{id:'l1',cat:'laptops',badge:'new',badgeType:'new',name:'Dell Latitude 5540',price:780,oldPrice:920,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80',rating:4.8,reviews:24,desc:'Business-grade 15.6" laptop with Intel Core i5-1335U, 16GB RAM, 512GB SSD. Perfect for office productivity, remote work, and demanding business applications.',specs:{Processor:'Intel Core i5-1335U',RAM:'16GB DDR4',Storage:'512GB NVMe SSD',Display:'15.6" FHD IPS',OS:'Windows 11 Pro',Warranty:'1 Year Dell'},related:['l2','l3','a1']},
+{id:'l2',cat:'laptops',badge:'sale',badgeType:'sale',name:'HP ProBook 450 G10',price:650,oldPrice:790,img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80',rating:4.6,reviews:18,desc:'Reliable 15.6" business laptop featuring Intel Core i5, 8GB RAM, and 256GB SSD. Great everyday computing with excellent battery life.',specs:{Processor:'Intel Core i5-1335U',RAM:'8GB DDR4',Storage:'256GB SSD',Display:'15.6" FHD',OS:'Windows 11 Pro',Warranty:'1 Year HP'},related:['l1','l3','a2']},
+{id:'l3',cat:'laptops',badge:null,name:'Lenovo ThinkPad E15',price:720,oldPrice:null,img:'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&q=80',rating:4.7,reviews:31,desc:'Legendary ThinkPad reliability in a sleek 15.6" package. Built to last for years of professional use with outstanding keyboard and security.',specs:{Processor:'Intel Core i5-1235U',RAM:'16GB DDR4',Storage:'512GB SSD',Display:'15.6" FHD IPS',OS:'Windows 11 Pro',Warranty:'1 Year Lenovo'},related:['l1','l2','a1']},
+{id:'l4',cat:'laptops',badge:'new',badgeType:'new',name:'Apple MacBook Air M2',price:1150,oldPrice:null,img:'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600&q=80',rating:4.9,reviews:42,desc:'Incredibly thin and powerful MacBook Air with M2 chip. 13.6" Liquid Retina display, 8GB RAM, 256GB SSD — perfect for creatives and professionals.',specs:{Processor:'Apple M2 Chip',RAM:'8GB Unified',Storage:'256GB SSD',Display:'13.6" Liquid Retina',OS:'macOS Ventura',Warranty:'1 Year Apple'},related:['l1','l2','a3']},
+{id:'d1',cat:'desktops',badge:null,name:'Dell OptiPlex 7010',price:580,oldPrice:650,img:'https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&q=80',rating:4.7,reviews:15,desc:'Compact and powerful business desktop. Intel Core i5, 8GB RAM, 256GB SSD in a small form factor ideal for office workstations.',specs:{Processor:'Intel Core i5-12500T',RAM:'8GB DDR4',Storage:'256GB SSD',Form:'Small Form Factor',OS:'Windows 11 Pro',Warranty:'1 Year Dell'},related:['d2','a1','a2']},
+{id:'d2',cat:'desktops',badge:'sale',badgeType:'sale',name:'HP Z2 Workstation',price:1100,oldPrice:1350,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&q=80',rating:4.8,reviews:9,desc:'Professional workstation for CAD, video editing, and heavy computing. Intel Xeon, 32GB ECC RAM, 1TB SSD with NVIDIA Quadro GPU.',specs:{Processor:'Intel Xeon W-1350',RAM:'32GB ECC DDR4',Storage:'1TB NVMe SSD',GPU:'NVIDIA Quadro P2200',OS:'Windows 11 Pro',Warranty:'3 Year HP'},related:['d1','l1','a3']},
+{id:'d3',cat:'desktops',badge:'new',badgeType:'new',name:'HP All-in-One 24',price:680,oldPrice:null,img:'https://images.unsplash.com/photo-1593640408182-31c228d4d3f4?w=600&q=80',rating:4.5,reviews:12,desc:'Sleek all-in-one with 23.8" FHD touchscreen built in. Intel Core i5, 8GB RAM, 512GB SSD — maximise desk space without sacrificing performance.',specs:{Processor:'Intel Core i5-1235U',RAM:'8GB DDR4',Storage:'512GB SSD',Display:'23.8" FHD Touchscreen',OS:'Windows 11 Home',Warranty:'1 Year HP'},related:['d1','d2','a1']},
+{id:'n1',cat:'networking',badge:'new',badgeType:'new',name:'Ubiquiti UniFi Dream Machine',price:380,oldPrice:null,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',rating:4.9,reviews:28,desc:'Enterprise-grade all-in-one router, switch, and WiFi controller. Perfect for offices needing serious network management with a beautiful interface.',specs:{Ports:'4x Gigabit LAN',WiFi:'WiFi 5 AC2000',Throughput:'3.5 Gbps IDS/IPS','Max Clients':'200+',Warranty:'1 Year Ubiquiti'},related:['n2','n3','a2']},
+{id:'n2',cat:'networking',badge:null,name:'TP-Link Omada EAP670',price:125,oldPrice:150,img:'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=600&q=80',rating:4.7,reviews:19,desc:'WiFi 6 ceiling-mount access point with AX5400 speeds. Ideal for offices, hotels, and retail spaces needing comprehensive WiFi coverage.',specs:{WiFi:'WiFi 6 AX5400',Bands:'2.4GHz + 5GHz',Antennas:'4x4 MIMO','Max Speed':'5400 Mbps',Warranty:'1 Year TP-Link'},related:['n1','n3','a2']},
+{id:'n3',cat:'networking',badge:null,name:'Cisco SG350 24-Port Switch',price:290,oldPrice:null,img:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',rating:4.8,reviews:11,desc:'24-port Gigabit managed switch with 4 SFP combo ports. Enterprise-class performance for offices and SMBs needing reliable network infrastructure.',specs:{Ports:'24x Gigabit + 4 SFP',Management:'Web / CLI',VLANs:'802.1Q',PoE:'Optional',Warranty:'Lifetime Cisco'},related:['n1','n2','a2']},
+{id:'c1',cat:'cctv',badge:'sale',badgeType:'sale',name:'Hikvision 8-Camera Kit',price:480,oldPrice:620,img:'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80',rating:4.8,reviews:33,desc:'Complete 8-camera CCTV system with 4MP IP cameras, 8-channel NVR, 2TB HDD, and all cables included. Professional installation available.',specs:{Cameras:'8x 4MP IP Dome',NVR:'8-Channel PoE NVR',Storage:'2TB HDD Included',Night:'40m IR Night Vision',App:'Hik-Connect Remote',Warranty:'2 Year Hikvision'},related:['c2','n1','a2']},
+{id:'c2',cat:'cctv',badge:'new',badgeType:'new',name:'Dahua PTZ Dome Camera',price:195,oldPrice:null,img:'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80',rating:4.6,reviews:14,desc:'5MP PTZ dome camera with 25x optical zoom and 100m IR night vision. Remote pan-tilt-zoom control via mobile app. Ideal for large areas.',specs:{Resolution:'5MP 2560x1920',Zoom:'25x Optical',Night:'100m IR',Protection:'IP66 Weatherproof',Protocol:'ONVIF Compatible',Warranty:'2 Year Dahua'},related:['c1','n2','a2']},
+{id:'p1',cat:'printers',badge:null,name:'Epson EcoTank L3210',price:185,oldPrice:220,img:'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600&q=80',rating:4.7,reviews:47,desc:'High-capacity ink tank printer — up to 7,500 B&W pages per refill. Extremely low cost per page. Perfect for high-volume home and office printing.',specs:{Type:'Ink Tank Multifunction',Print:'Up to 33ppm',Ink:'Bottled — 7,500 BW pages',Connectivity:'USB',Warranty:'1 Year Epson'},related:['p2','a1','a3']},
+{id:'p2',cat:'printers',badge:'new',badgeType:'new',name:'HP LaserJet Pro M428fdw',price:420,oldPrice:null,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',rating:4.8,reviews:22,desc:'Fast A4 monochrome laser printer with WiFi, ADF, duplex, and cloud printing. 38ppm — ideal for busy offices needing fast, crisp documents.',specs:{Type:'Laser Monochrome',Speed:'38ppm',Scan:'ADF + Flatbed Duplex',Connectivity:'WiFi + USB + LAN',Warranty:'1 Year HP'},related:['p1','a1','l1']},
+{id:'a1',cat:'accessories',badge:null,name:'Dell 27" Monitor U2722D',price:345,oldPrice:390,img:'https://images.unsplash.com/photo-1527443224154-c4a573d5b7bf?w=600&q=80',rating:4.8,reviews:38,desc:'27" QHD IPS USB-C monitor with 100% sRGB colour accuracy. Perfect for professionals, designers, and anyone wanting an immersive display.',specs:{Size:'27" QHD 2560x1440',Panel:'IPS Anti-glare',USB:'USB-C 90W PD',Ports:'HDMI + DP + USB Hub',Warranty:'3 Year Dell'},related:['a2','l1','d1']},
+{id:'a2',cat:'accessories',badge:'sale',badgeType:'sale',name:'Logitech MX Keys Combo',price:175,oldPrice:230,img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80',rating:4.9,reviews:64,desc:'Premium wireless keyboard and MX Master 3 mouse combo. Multi-device Bluetooth, backlit keys, ergonomic scroll wheel — the ultimate productivity setup.',specs:{Connection:'Bluetooth + USB Unifying',Battery:'10 days keyboard',Compatibility:'Win / Mac / Linux',Backlighting:'Adaptive LED',Warranty:'1 Year Logitech'},related:['a1','a3','l1']},
+{id:'a3',cat:'accessories',badge:'new',badgeType:'new',name:'Samsung T7 1TB Portable SSD',price:88,oldPrice:null,img:'https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=600&q=80',rating:4.8,reviews:52,desc:'Portable USB 3.2 SSD with 1,050MB/s transfer speeds. Compact, shock-resistant — perfect for backing up and transferring large files.',specs:{Capacity:'1TB',Interface:'USB 3.2 Gen 2',Speed:'1,050MB/s Read',Size:'85.9 x 57.3 x 8mm',Warranty:'3 Year Samsung'},related:['a1','a2','l2']}
+];
+
+function stars(r){return '&#9733;'.repeat(Math.floor(r))+(r%1?'&#189;':'');}
+
+function renderProds(cat){
+  cat=cat||'all';
+  var filtered=cat==='all'?PRODS:PRODS.filter(function(p){return p.cat===cat;});
+  var g=document.getElementById('prodGrid');
+  g.innerHTML=filtered.map(function(p){
+    return '<div class="product-card rv" onclick="oModal(\''+p.id+'\')">'
+      +'<div style="position:relative;">'
+      +'<img src="'+p.img+'" alt="'+p.name+'" class="prod-img" loading="lazy">'
+      +(p.badge?'<div class="prod-badge '+p.badgeType+'">'+p.badge+'</div>':'')
+      +'</div>'
+      +'<div class="prod-body">'
+      +'<div class="prod-cat">'+p.cat.charAt(0).toUpperCase()+p.cat.slice(1)+'</div>'
+      +'<div class="prod-name">'+p.name+'</div>'
+      +'<div class="prod-price">$'+p.price+(p.oldPrice?'<span>$'+p.oldPrice+'</span>':'')+'</div>'
+      +'<div class="prod-rating"><span class="stars">'+stars(p.rating)+'</span><small>('+p.reviews+')</small></div>'
+      +'</div>'
+      +'<div class="prod-footer">'
+      +'<button class="prod-btn" onclick="event.stopPropagation();oModal(\''+p.id+'\')">View Details</button>'
+      +'<div class="prod-wish" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+  setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){ro.observe(el);});},50);
+}
+
+function filterProds(cat,btn){
+  document.querySelectorAll('.cat-tab').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  renderProds(cat);
+}
+
+function oModal(id){
+  var p=PRODS.filter(function(x){return x.id===id;})[0];
+  if(!p)return;
+  var specs=Object.keys(p.specs).map(function(k){return '<div class="spec-row"><span class="spec-key">'+k+'</span><span class="spec-val">'+p.specs[k]+'</span></div>';}).join('');
+  var related=p.related.map(function(rid){
+    var r=PRODS.filter(function(x){return x.id===rid;})[0];
+    if(!r)return'';
+    return '<div class="related-card" onclick="oModal(\''+r.id+'\')"><img src="'+r.img+'" alt="'+r.name+'" class="related-img" loading="lazy"><div class="related-body"><div class="related-name">'+r.name+'</div><div class="related-price">$'+r.price+'</div></div></div>';
+  }).join('');
+  var waMsg='Hi! I am interested in the '+p.name+' ($'+p.price+'). Please send me more details.';
+  var badge=p.badge?'<span style="background:'+(p.badgeType==='sale'?'#e11d48':'#059669')+';color:#fff;padding:2px 8px;font-family:Source Sans 3,sans-serif;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-left:6px;">'+p.badge+'</span>':'';
+  document.getElementById('modalContent').innerHTML=
+    '<div><img src="'+p.img+'" alt="'+p.name+'" class="modal-main-img" loading="lazy"></div>'
+    +'<div class="modal-body">'
+    +'<div class="modal-cat">'+p.cat.charAt(0).toUpperCase()+p.cat.slice(1)+'</div>'
+    +'<div class="modal-title">'+p.name+'</div>'
+    +'<div class="modal-rating"><span class="stars" style="font-size:12px;color:#f59e0b;">'+stars(p.rating)+'</span><small style="color:rgba(255,255,255,.35);font-size:11px;">('+p.reviews+' reviews)</small>'+badge+'</div>'
+    +'<div class="modal-price">$'+p.price+(p.oldPrice?'<span>$'+p.oldPrice+'</span>':'')+'</div>'
+    +'<div class="modal-desc">'+p.desc+'</div>'
+    +'<div class="modal-specs-title">Specifications</div>'
+    +specs
+    +'<div class="modal-ctas">'
+    +'<button class="btn-wa-modal" onclick="window.open(\'https://wa.me/263714979099?text='+encodeURIComponent(waMsg)+'\',\'_blank\')">'+WA_SVG+' Order via WhatsApp</button>'
+    +'<button class="btn-cart" onclick="document.getElementById(\'contact\').scrollIntoView({behavior:\'smooth\'});cM();">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>'
+    +' Request Quote</button>'
+    +'</div>'
+    +'</div>';
+  document.getElementById('modalRelated').innerHTML='<div class="related-title">Related Products — You May Also Like</div><div class="related-grid">'+related+'</div>';
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function cM(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+function cMO(e){if(e.target.id==='mo')cM();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cM();});
+
+function tN(){document.getElementById('ham').classList.toggle('open');document.getElementById('mn').classList.toggle('open');}
+function cN(){document.getElementById('ham').classList.remove('open');document.getElementById('mn').classList.remove('open');}
+
+function tFaq(el){
+  var ico=el.querySelector('.faq-ico');
+  var ans=el.nextElementSibling;
+  var isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(function(a){a.classList.remove('open');});
+  document.querySelectorAll('.faq-ico').forEach(function(i){i.classList.remove('open');});
+  if(!isOpen){ans.classList.add('open');ico.classList.add('open');}
+}
+
+var ro=new IntersectionObserver(function(e){
+  e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('vis');});
+},{threshold:.06});
+document.querySelectorAll('.rv').forEach(function(el){ro.observe(el);});
+
+function sendEnquiry(method){
+  var v=function(id){return (document.getElementById(id)||{}).value||'Not provided';};
+  var msg='NEW ENQUIRY - Innovative Technology Solutions\n\nName: '+v('c1')+' '+v('c2')+'\nPhone: '+v('c3')+'\nEmail: '+v('c4')+'\nInterest: '+v('c5')+'\nBudget: '+v('c6')+'\nMessage: '+v('c7');
+  if(method==='wa'){window.open('https://wa.me/263714979099?text='+encodeURIComponent(msg),'_blank');}
+  else{window.location.href='mailto:info@innovativetechzw.co.zw?subject='+encodeURIComponent('Tech Enquiry from Website')+'&body='+encodeURIComponent(msg);}
+}
+
+renderProds();
+</script>
+</body>
+</html>
